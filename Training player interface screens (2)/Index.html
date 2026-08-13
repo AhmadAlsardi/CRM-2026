@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/radius.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/tokens/shadows.css">
+  <link rel="stylesheet" href="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/styles.css">
+  <script src="_ds/smart-media-design-system-6e8584bf-8489-424a-9271-41b4f94bb144/_ds_bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B0B0B; }
+    a { color: #171717; }
+    a:hover { color: #FFBF00; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120,130,145,0.4); border-radius: 5px; }
+  </style>
+</helmet>
+
+<div style="height:100vh;min-width:1180px;display:flex;flex-direction:column;background:#000;font-family:var(--font-sans);overflow:hidden">
+
+  <div style="height:68px;flex-shrink:0;display:flex;align-items:center;gap:22px;padding:0 26px 0 0;background:#000;border-bottom:1px solid rgba(255,255,255,0.08)">
+    <div style="width:15%;min-width:200px;height:100%;display:flex;align-items:center;padding:0 22px;box-sizing:border-box">
+      <img src="assets/logo-white.png" alt="Smart Media" style="height:46px;width:auto;object-fit:contain">
+    </div>
+    <div style="width:3px;height:22px;background:var(--color-yellow)"></div>
+    <div style="color:#fff;font-size:16px;font-weight:600;letter-spacing:-0.01em">New Joiner Training</div>
+    <div style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.4)">Department</div>
+      <sc-for list="{{ departments }}" as="dep" hint-placeholder-count="3">
+        <div onClick="{{ dep.onSelect }}" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:{{ dep.weight }};cursor:pointer;background:{{ dep.bg }};color:{{ dep.color }};border:1px solid {{ dep.border }};transition:all .18s ease">{{ dep.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;min-height:0">
+
+    <div style="width:15%;min-width:200px;flex-shrink:0;background:#000;overflow-y:auto;padding:14px 0 30px;border-right:1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{ navGroups }}" as="grp" hint-placeholder-count="5">
+        <div style="padding:0 16px">
+          <div style="display:flex;align-items:center;gap:8px;padding:18px 6px 8px">
+            <div style="width:14px;height:2px;background:var(--color-yellow)"></div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.42)">{{ grp.group }}</div>
+          </div>
+          <sc-for list="{{ grp.items }}" as="item" hint-placeholder-count="3">
+            <div onClick="{{ item.onSelect }}" style="display:flex;align-items:center;gap:10px;padding:{{ item.pad }};margin:2px 0;cursor:pointer;border-left:{{ item.border }};background:{{ item.bg }};color:{{ item.color }};font-weight:{{ item.weight }};font-size:{{ item.size }};border-radius:0 8px 8px 0;transition:background .18s ease,color .18s ease" style-hover="background:rgba(255,255,255,0.06)">
+              <span style="flex:1">{{ item.label }}</span>
+              <span style="font-size:10px;color:{{ item.numColor }};font-weight:600">{{ item.num }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="width:57%;flex-shrink:0;display:flex;flex-direction:column;gap:12px;padding:22px 24px;background:var(--color-surface);min-width:0;border-right:1px solid var(--color-border)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:7px;height:7px;background:var(--color-yellow);border-radius:2px"></div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--color-text-secondary);text-transform:uppercase;white-space:nowrap">Interactive Demo</div>
+        </div>
+        <div style="font-size:17px;font-weight:600;color:var(--color-text-primary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ demoTitle }}</div>
+        <div onClick="{{ toggleExpand }}" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary);border:1px solid var(--color-border);border-radius:8px;padding:7px 12px;background:#fff;transition:border-color .18s ease" style-hover="border-color:#FFBF00">Expand</div>
+      </div>
+      <div style="flex:1;min-height:0;background:#fff;border:1px solid var(--color-border);border-radius:12px;overflow:hidden">
+        <x-import component-from-global-scope="SmartMediaDemo" from="./smart-media-demo.jsx" demo-state="{{ demoState }}" initial-view="{{ demoView }}" on-navigate="{{ onNavigate }}" on-sub-state="{{ onSubState }}" hint-size="100%,100%"></x-import>
+      </div>
+    </div>
+
+    <div dir="rtl" style="flex:1;display:flex;flex-direction:column;min-width:0;background:#fff">
+      <div style="flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;text-align:right;font-family:'IBM Plex Sans Arabic',var(--font-sans)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="background:var(--color-yellow);color:#000;padding:4px 11px;border-radius:6px;font-size:12px;font-weight:700">{{ stepLabel }}</div>
+          <div style="height:1px;flex:1;background:var(--color-border)"></div>
+        </div>
+        <div style="font-size:25px;font-weight:700;color:var(--color-text-primary);line-height:1.25">{{ title }}</div>
+        <div style="font-size:14.5px;line-height:1.75;color:var(--color-text-secondary)">{{ explanation }}</div>
+
+        <sc-if value="{{ hasSteps }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ steps }}" as="step" hint-placeholder-count="5">
+              <div style="display:flex;gap:11px;align-items:flex-start">
+                <div style="width:20px;height:20px;border-radius:6px;background:#000;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">{{ step.n }}</div>
+                <div style="font-size:14px;color:var(--color-text-primary);line-height:1.6">{{ step.text }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--color-text-secondary);margin-bottom:9px">{{ chipsLabel }}</div>
+            <div dir="ltr" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end">
+              <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="6">
+                <div style="padding:5px 11px;border:1px solid var(--color-border);border-radius:6px;font-size:12.5px;color:var(--color-text-primary);background:var(--color-surface)">{{ chip }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasLinks }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ links }}" as="link" hint-placeholder-count="2">
+              <a href="{{ link.url }}" target="_blank" dir="ltr" style="font-size:12.5px;color:#0B57D0;text-decoration:none;word-break:break-all;text-align:left">{{ link.label }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ note }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#000;color:#fff;border-radius:10px;padding:15px;display:flex;gap:10px;align-items:flex-start">
+            <div style="width:3px;align-self:stretch;background:var(--color-yellow);border-radius:2px"></div>
+            <div style="font-size:13px;line-height:1.7"><strong style="color:var(--color-yellow)">ملاحظة مهمة — </strong>{{ note }}</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="flex-shrink:0;border-top:1px solid var(--color-border);padding:14px 26px;display:flex;align-items:center;gap:12px" dir="ltr">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px">Lesson {{ lessonNumber }} / {{ total }}</div>
+          <div style="height:4px;background:var(--color-border);border-radius:2px;overflow:hidden">
+            <div style="height:100%;background:var(--color-yellow);width:{{ progressPct }};transition:width .3s ease"></div>
+          </div>
+        </div>
+        <div onClick="{{ goPrev }}" style="cursor:pointer;width:40px;height:40px;border:1px solid var(--color-border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--color-text-primary);transition:border-color .18s ease" style-hover="border-color:#FFBF00">←</div>
+        <div onClick="{{ goNext }}" style="cursor:pointer;height:40px;padding:0 18px;background:#000;color:#fff;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;transition:background .18s ease" style-hover="background:#FFBF00;color:#000">Next →</div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ expanded }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.72);display:flex;flex-direction:column;padding:32px;gap:14px;z-index:100">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="color:#fff;font-size:15px;font-weight:600">Interactive Demo — {{ demoTitle }}</div>
+        <div onClick="{{ toggleExpand }}" style="cursor:pointer;color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.35);border-radius:8px;padding:8px 14px">Close</div>
+      </div>
+      <div style="flex:1;min-height:0;background:#fff;border-radius:12px;overflow:hidden">
+        <x-import component-from-global-scope="SmartMediaDemo" from="./smart-media-demo.jsx" demo-state="{{ demoState }}" initial-view="{{ demoView }}" on-navigate="{{ onNavigate }}" design-width="{{ expandedWidth }}" hint-size="100%,100%"></x-import>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* Layer A — training platform. One website, three department paths.
+   Shared lessons are defined once; departments select which of them apply plus
+   their own workflow lessons. Internal demo states never create a lesson. */
+
+const DEPARTMENTS = ['Design', 'Social Media', 'Video / Motion'];
+
+const LESSONS = {
+  'Access the CRM': {
+    group: 'Getting Started', demoState: 'LOGIN', demoTitle: 'CRM Login',
+    title: 'الدخول إلى نظام CRM',
+    explanation: 'نظام CRM هو نظام المشاريع الخاص بسمارت ميديا، ويُستخدم لتسجيل المهام وإدارة العلاقات مع العملاء. جميع الموظفين مطالبون بتوثيق مشاريعهم ومهامهم والأوقات المستغرقة عبر النظام.',
+    steps: ['افتح رابط النظام.', 'في حقل Email Address أدخل بريدك الإلكتروني الخاص بالشركة.', 'في الحقل التالي أدخل كلمة المرور التي اخترتها عند استلام البريد.', 'حدّد خيار Remember me عند الحاجة.', 'اضغط Login.', 'استخدم Forgot Password ثم Confirm إذا نسيت كلمة المرور.'],
+    links: [{ label: 'https://system.smartmediajo.com/', url: 'https://system.smartmediajo.com/' }],
+    note: 'شاشة Forgot Password جزء من هذا الدرس ولا تحتاج درساً منفصلاً.',
+  },
+  'Understand Your Dashboard': {
+    group: 'Getting Started', demoState: 'DASHBOARD', demoTitle: 'CRM Dashboard',
+    title: 'لوحة التحكم Dashboard',
+    explanation: 'بعد تسجيل الدخول تظهر الشاشة الرئيسية Dashboard، ومنها يمكنك عرض تفاصيل المشاريع والمهام الخاصة بك والوصول السريع إلى جميع أقسام النظام.',
+    steps: ['راجع بطاقات Converted Leads وProjects In Progress وTasks Not Finished.', 'تنقّل بين تبويبات My Tasks وMy Projects وMy Reminders وTickets.', 'استخدم My To Do Items لإضافة مهمة يومية عبر New To Do.', 'افتح Dashboard Options للتحكم بالودجات الظاهرة.'],
+    chipsLabel: 'أقسام النظام من القائمة الجانبية',
+    chips: ['Dashboard', 'Important Links', 'Templates', 'HR App', 'Projects', 'Tasks', 'Support', 'Leads', 'Utilities'],
+    note: 'عند الضغط على أي قسم داخل المحاكاة ينتقل التدريب تلقائياً إلى الدرس المخصص له.',
+    views: {
+      todos: {
+        demoTitle: 'CRM Dashboard — To Do Items', title: 'قائمة المهام اليومية',
+        explanation: 'شاشة To Do جزء من Dashboard وتعرض المهام غير المنجزة والمهام المكتملة.',
+        steps: ['اضغط New To Do لفتح نافذة Add New Todo.', 'اكتب الوصف في حقل Description.', 'اضغط Submit للحفظ أو Close للإلغاء.'],
+      },
+    },
+  },
+  'Track Your Work Time': {
+    group: 'Daily Work', demoState: 'TIMER', demoTitle: 'Task Details — Work Timer',
+    title: 'تسجيل أوقات العمل على المهمة',
+    explanation: 'الطريقة المعتمدة لدى الموظفين هي استخدام المؤقّت الموجود داخل صفحة المهمة. ابدأ من صفحة Tasks، اضغط على اسم المهمة التي ستعمل عليها، ثم استخدم WORK TIMER في صفحة تفاصيل المهمة.',
+    steps: ['من صفحة Tasks اضغط على اسم المهمة، مثل Design Training Task.', 'راجع بيانات Task Information: الحالة والأولوية وتواريخ البدء والانتهاء والوقت المسجل.', 'اضغط Start Timer الأخضر لبدء تسجيل الوقت.', 'ابدأ العمل على المهمة.', 'عند الانتهاء أو عند الاستراحة اضغط Stop Timer الأحمر.', 'اكتب ما عملت عليه في حقل Notes ثم اضغط Save.', 'راجع السجل الجديد في جدول Timesheets أسفل الصفحة.', 'في نهاية اليوم أضف تعليقاً في Comments يوضّح ما تم إنجازه مع رابط العمل.'],
+    note: 'يجب توقيف المؤقّت عند أخذ استراحة وتشغيله بعد انتهاء الاستراحة. الوقت المسجل يُستخدم في تحليل الوقت المستغرق لكل مهمة ولكل عميل.',
+    views: {
+      timesheets: {
+        demoTitle: 'CRM — My Timesheets', title: 'سجل الأوقات Timesheets',
+        explanation: 'بعد الضغط على Confirm يُنشئ النظام سجلاً في Timesheets يعرض المهمة والوقت المسجل والملاحظة. هذه الشاشة جزء من درس تسجيل الوقت.',
+        steps: ['افتح قائمة الحساب في شريط النظام العلوي.', 'اختر My Timesheets.', 'راجع المدد الزمنية المسجلة لكل مهمة.', 'استخدم Back to dashboard للعودة.'],
+      },
+    },
+  },
+  'Work with Tasks': {
+    group: 'Daily Work', demoState: 'TASKS', demoTitle: 'CRM Tasks',
+    title: 'التعامل مع المهام',
+    explanation: 'تعرض صفحة Tasks جميع المهام مع حالتها وتواريخها والأعضاء المكلفين بها. يمكن البحث عن مهمة بالكلمات المفتاحية أو باستخدام الفلاتر.',
+    steps: ['استخدم حقل البحث للوصول إلى مهمة بالاسم أو الحالة.', 'اضغط أيقونة الفلتر لاختيار الحالة أو الفئة.', 'اضغط على أي حالة في Tasks Summary لتصفية الجدول.', 'بدّل بين عرض القائمة وعرض Kanban.', 'اضغط Tasks Overview للملخص الشهري.'],
+    chipsLabel: 'حالات وفلاتر المهام',
+    chips: ['Not Started', 'In Progress', 'Testing', 'Awaiting Feedback', 'Complete', "Today's tasks", 'Due Date Passed', 'Upcoming Tasks', 'Tasks assigned to me', "Tasks i'm following"],
+    views: {
+      kanban: { demoTitle: 'CRM Tasks — Kanban', title: 'عرض Kanban للمهام',
+        explanation: 'عرض Kanban يقسم المهام إلى أعمدة حسب الحالة، ويساعدك على متابعة تقدّم العمل بصرياً. هذا العرض جزء من درس المهام.',
+        steps: ['استخدم Search Tasks للبحث داخل البطاقات.', 'راجع عدد المهام في كل عمود.', 'اضغط أيقونة القائمة للعودة إلى الجدول.'] },
+      overview: { demoTitle: 'CRM Tasks — Overview', title: 'الملخص الشهري للمهام',
+        explanation: 'شاشة Tasks Overview تعرض المهام حسب الشهر والسنة والحالة. هذه الشاشة جزء من ميزة Tasks وليست درساً منفصلاً.',
+        steps: ['اختر الشهر.', 'اختر الحالة أو All.', 'اختر السنة.', 'اضغط Filter لعرض النتائج.', 'استخدم Back to tasks list للعودة.'] },
+    },
+  },
+  'Work with Projects': {
+    group: 'Daily Work', demoState: 'PROJECTS', demoTitle: 'CRM Projects',
+    title: 'التعامل مع المشاريع',
+    explanation: 'في هذه الصفحة تستطيع عرض جميع مشاريع سمارت ميديا مع حالتها الحالية، ومعرفة من يعمل عليها، وتفاصيلها مثل الاسم والعلامة وتاريخ البدء وتاريخ الانتهاء.',
+    steps: ['ابحث عن مشروع باستخدام الكلمات المفتاحية.', 'استخدم أيقونة الفلتر لتصفية المشاريع حسب الحالة.', 'استخدم حقلي التاريخ لتصفية المشاريع حسب تاريخ البدء.', 'اضغط على عناوين الأعمدة للترتيب.', 'استخدم أيقونة Gantt لعرض الخط الزمني.', 'استخدم Export لتنزيل نسخة CSV تجريبية.'],
+    chipsLabel: 'فلاتر المشاريع',
+    chips: ['All', 'Not Started', 'In Progress', 'On Hold', 'Cancelled', 'Finished'],
+  },
+  'Find Company Resources': {
+    group: 'Company Resources', demoState: 'RESOURCES', demoTitle: 'Important Links',
+    title: 'الروابط والموارد المهمة',
+    explanation: 'تحتوي قائمة Important Links على الروابط والموارد الأساسية التي يستخدمها الموظف: خدمات Google Workspace، مؤشرات الأداء KPI، سياسات الشركة، موقعي سمارت ميديا في الأردن والسعودية، وفتح تذكرة دعم.',
+    steps: ['افتح Important Links من القائمة الجانبية.', 'اختر Google Workspace Services لعرض الدليل داخل النظام.', "اختر KPI's أو Policies لعرض المستند المعتمد.", 'روابط المواقع تُفتح في تبويب جديد.', 'Open Ticket ينقلك إلى نموذج الدعم.'],
+    views: {
+      gws: { demoTitle: 'Google Workspace Services', title: 'خدمات Google Workspace',
+        explanation: 'Google Workspace مجموعة أدوات مرتبطة مباشرة بحساب البريد الإلكتروني الخاص بالشركة، وتُستخدم كمرجع للبريد وتنظيم المهام والجدولة.',
+        chipsLabel: 'الأدوات', chips: ['Gmail', 'Google Drive', 'Google Keep', 'Google Calendar', 'Google Meet', 'Google Chat'] },
+      kpi: { demoTitle: "KPI's", title: 'مؤشرات الأداء KPI',
+        explanation: 'يعرض هذا المستند مؤشرات الأداء المعتمدة لكل قسم كما هي في المصدر. راجع الصفحات لمعرفة المؤشرات الخاصة بقسمك.' },
+      policies: { demoTitle: 'Company Policies', title: 'سياسات الشركة',
+        explanation: 'يحتوي هذا المستند على سياسات وإجراءات سمارت ميديا المعتمدة للموظفين. يجب الاطلاع عليها والالتزام بها.' },
+    },
+  },
+  'Use Company Templates': {
+    group: 'Company Resources', demoState: 'TEMPLATES', demoTitle: 'Templates',
+    title: 'القوالب المعتمدة',
+    explanation: 'القوالب المعتمدة في الشركة تشمل قوالب السوشال ميديا وقوالب Word بالإضافة إلى شعار الشركة بجميع أشكاله. يجب استخدام هذه القوالب في جميع الأعمال لضمان التناسق والاحترافية.',
+    chipsLabel: 'القوالب', chips: ['Smart Media SM Plan', 'SM Letterhead', 'SM Logo & Identity'],
+    note: 'الضغط على أي قالب داخل المحاكاة يفتح مجلده على Google Drive في تبويب جديد.',
+  },
+  'Access HR Services': {
+    group: 'Company Resources', demoState: 'HR', demoTitle: 'HR App',
+    title: 'خدمات الموارد البشرية',
+    explanation: 'تطبيق الموارد البشرية متاح حسب الدولة: ZenHR لموظفي الأردن، وJisr لموظفي السعودية. يوفر النظام إشعارات إعلانات الشركة، دليل الموظفين، رصيد الإجازات وطلبها، الطلبات المالية، وعرض المستندات والتقارير.',
+    steps: ['افتح HR App من القائمة الجانبية.', 'اختر Jordan لفتح ZenHR أو Saudi Arabia لفتح Jisr.', 'حمّل التطبيق من المتجر أو افتح الموقع.', 'سجّل الدخول باستخدام البريد الإلكتروني وكلمة السر.'],
+    chipsLabel: 'المزايا الرئيسية في ZenHR',
+    chips: ['Company announcements', 'Employee directory', 'Leave balance', 'Leave requests', 'Financial requests', 'Reimbursements', 'Overtime', 'Loans', 'Flight tickets', 'Payslips', 'Attendance', 'Contracts'],
+  },
+  'Watch the ZenHR Video': {
+    group: 'Company Resources', demoState: 'ZENHR_VIDEO', demoTitle: 'ZenHR Training Video',
+    title: 'مشاهدة فيديو ZenHR',
+    explanation: 'لمعرفة المزيد عن نظام ZenHR يجب مشاهدة الفيديو بالكامل كما ورد في مادة التدريب.',
+  },
+  'Request Support': {
+    group: 'Support & Clients', demoState: 'SUPPORT', demoTitle: 'CRM Support',
+    title: 'طلب الدعم',
+    explanation: 'تعرض شاشة Support جميع تذاكر الدعم مع حالتها وأولويتها والقسم المسؤول عنها، ومنها تفتح تذكرة جديدة.',
+    steps: ['استخدم البحث أو أيقونة الفلتر للوصول إلى تذكرة.', 'اضغط على أي حالة في Tickets Summary لتصفية الجدول.', 'اضغط أيقونة Weekly Stats لعرض إحصائيات الأسبوع.', 'اضغط New Ticket لفتح نموذج التذكرة.'],
+    chipsLabel: 'حالات وفلاتر التذاكر',
+    chips: ['All', 'Tickets assigned to me', 'Merged', 'Open', 'In Progress', 'Answered', 'On Hold', 'Closed'],
+    views: {
+      newTicket: {
+        demoTitle: 'CRM Support — New Ticket', title: 'فتح تذكرة دعم',
+        explanation: 'نموذج Ticket Information جزء من ميزة Support، ويُستخدم لإرسال أي طلب أو مشكلة إلى القسم المسؤول.',
+        steps: ['أدخل عنوان الطلب في Subject.', 'اختر Contact أو استخدم Ticket without contact.', 'اختر Department وحدّد Priority وService.', 'أضف Tags وCC عند الحاجة.', 'اكتب التفاصيل في Ticket Body أو استخدم Insert predefined reply.', 'أضف المرفقات ثم اضغط Open Ticket.'],
+        note: 'بعد الإرسال تعود المحاكاة إلى جدول التذاكر وتظهر التذكرة الجديدة في الأعلى.',
+      },
+    },
+  },
+  'Work with Leads': {
+    group: 'Support & Clients', demoState: 'LEADS', demoTitle: 'CRM Leads',
+    title: 'التعامل مع العملاء المحتملين',
+    explanation: 'تُستخدم شاشة Leads لمتابعة العملاء المحتملين وبياناتهم وحالتهم ومصدر التعرف عليهم وقيمتهم المتوقعة.',
+    steps: ['استخدم Filter by لتحديد النوع أو المصدر أو فلاتر إضافية.', 'استخدم البحث للوصول إلى عميل محدد.', 'بدّل بين عرض القائمة وعرض Kanban.', 'اضغط New Lead لإضافة عميل محتمل جديد.'],
+    chipsLabel: 'حالات العملاء', chips: ['Lead', 'Web Lead', 'Customer', 'Lost Leads'],
+    views: {
+      kanban: { demoTitle: 'CRM Leads — Kanban', title: 'عرض Kanban للعملاء المحتملين',
+        explanation: 'يقسم عرض Kanban العملاء حسب الحالة مع إجمالي القيمة لكل عمود، ويمكن ترتيبهم حسب تاريخ الإنشاء أو آخر تواصل.',
+        steps: ['استخدم Search Leads للبحث.', 'بدّل الترتيب من Sort By.', 'اضغط أيقونة القائمة للعودة إلى الجدول.'] },
+    },
+  },
+  'Use the Media Library': {
+    group: 'Tools', demoState: 'MEDIA', demoTitle: 'Utilities — Media',
+    title: 'مكتبة الوسائط',
+    explanation: 'يحتوي قسم Media داخل Utilities على مجلدات وملفات الوسائط المرفوعة إلى النظام.',
+    steps: ['اختر المجلد من القائمة الجانبية للمكتبة.', 'استخدم البحث للوصول إلى ملف.', 'اضغط على أي ملف لتحديده.', 'استخدم أدوات الشريط العلوي للرفع أو التنزيل أو إعادة التسمية أو الحذف أو عرض المعلومات.', 'بدّل طريقة العرض من أيقونة العرض.'],
+  },
+  'Use the Calendar': {
+    group: 'Tools', demoState: 'CALENDAR', demoTitle: 'Utilities — Calendar',
+    title: 'التقويم',
+    explanation: 'يعرض التقويم داخل Utilities المواعيد والتسليمات الخاصة بالفريق.',
+    steps: ['استخدم الأسهم للتنقل بين الأشهر أو الأيام.', 'اضغط Today للعودة إلى اليوم الحالي.', 'بدّل بين Month وWeek وDay.', 'استخدم Filter By لعرض التسليمات أو الاجتماعات فقط.'],
+  },
+
+  /* ---- Design department ---- */
+  'Organize Your Design Files': {
+    group: 'Design Workflow', demoState: 'DESIGN_FILES', demoTitle: 'File Organization',
+    title: 'حفظ ملفات المشاريع',
+    explanation: 'تُحفظ ملفات المشاريع (باستثناء ملفات السوشال ميديا) وفق تسلسل ثابت: All Client ثم مجلد العميل ثم مجلد الموظف ثم ملف المهمة.',
+    steps: ['في المجلد الرئيسي اختر مجلد All client.', 'أنشئ مجلداً جديداً باسم العميل بعد التأكد من عدم وجود مشروع بنفس الاسم مسبقاً.', 'داخل مجلد العميل أنشئ مجلداً باسمك.', 'احفظ الملف تحت اسم المهمة مثل Branding أو Website.', 'تأكد من رفع الملف مع السورس فايل.'],
+  },
+  'Organize Social Media Files': {
+    group: 'Design Workflow', demoState: 'SOCIAL_DESIGN_FILES', demoTitle: 'Social Media Folders',
+    title: 'حفظ ملفات تصاميم السوشال ميديا',
+    explanation: 'ملفات تصاميم السوشال ميديا تُنظّم حسب السنة أولاً ثم حسب الشهر.',
+    steps: ['ضع اسم السنة في المجلد.', 'ثم ضع اسم الشهر داخل المجلد.'],
+  },
+  'Use Approved Presentations': {
+    group: 'Design Workflow', demoState: 'PRESENTATIONS', demoTitle: 'Approved Presentations',
+    title: 'العروض التقديمية المعتمدة',
+    explanation: 'لا يجب إرسال أو استخدام أي عروض تقديمية إلا تلك الخاصة بسمارت ميديا. للعروض الخاصة بالسعودية نسخة مقابلة للأردن تحمل شعار سمارت ميديا الأردن ومعلومات الموقع الصحيحة.',
+  },
+  'Follow Pending Design Work': {
+    group: 'Design Workflow', demoState: 'PENDING_DESIGN', demoTitle: 'Pending Design Work',
+    title: 'جدول المهام المعلقة لفريق التصميم',
+    explanation: 'يحتوي هذا الجدول على المهام المعلقة لفريق التصميم مع تحديد المواعيد النهائية لكل مهمة وتخصيصها لأعضاء الفريق في الأيام المحددة.',
+    chipsLabel: 'أمثلة على المهام',
+    chips: ['خطط السوشال ميديا', 'محتوى الحملات', 'إعادة العلامة التجارية', 'تحديث الشعار والهوية البصرية', 'تصميم المنتجات', 'الإعلانات'],
+    note: 'يُستخدم هذا الجدول لمتابعة سير العمل اليومي وضمان الالتزام بالمواعيد النهائية.',
+  },
+
+  /* ---- Social Media department ---- */
+  'Organize Client Files': {
+    group: 'Social Media Workflow', demoState: 'SOCIAL_FILES', demoTitle: 'Client Drive Structure',
+    title: 'تنظيم ملفات العملاء',
+    explanation: 'تعتبر سمارت ميديا Google Drive وسيلة حفظ ومشاركة الملفات، ويُلزم جميع الموظفين بحفظ ملفاتهم عليه حصرياً باستخدام قوالب الشركة المعتمدة.',
+    steps: ['أنشئ ملفاً خاصاً بكل عميل ضمن الفولدر الرئيسي وسمِّه باسم العميل.', 'افتح ملفاً بالسنة التي يتم العمل بها.', 'أنشئ فولدر خاص بخطط السوشال ميديا.', 'أنشئ فولدر خاص بالتقارير.', 'أنشئ فولدر خاص بملخصات الاجتماعات.', 'سمِّ الملفات بالصيغة: اسم العميل + الشهر + السنة.'],
+    note: 'مشاركة الملفات مع العملاء تتم عبر روابط Google Drive فقط، ويُمنع تماماً استخدام My Drive في هذا السياق.',
+  },
+  'Prepare Meeting Summaries': {
+    group: 'Social Media Workflow', demoState: 'MEETING_SUMMARY', demoTitle: 'Meeting Summaries',
+    title: 'ملخصات الاجتماعات',
+    explanation: 'عند عقد أي اجتماع يجب إرسال ملخص الاجتماع إلى العميل عبر البريد الإلكتروني بعد الاجتماع.',
+    steps: ['اكتب تفاصيل الحضور.', 'اكتب اليوم والتاريخ والوقت المخصص للاجتماع.', 'أدرج الأشخاص الذين حضروا الاجتماع.', 'وثّق المناقشات والاتفاقات.', 'أضف جميع التفاصيل المهمة التي تمت مناقشتها.', 'أرسل الملخص بالبريد الإلكتروني إلى العميل.'],
+    links: [{ label: 'ملخص الاجتماع الأردني', url: 'https://docs.google.com/document/d/1t8xyNjK9n4FrqQJa7KwvzCPUNpyMZOx5/edit' },
+      { label: 'ملخص الاجتماع السعودي', url: 'https://docs.google.com/document/d/1yuSTkzgHK2IsbaGOCHW2j5wg5yyj2T5d/edit' }],
+  },
+  'Build Monthly Plans': {
+    group: 'Social Media Workflow', demoState: 'MONTHLY_PLAN', demoTitle: 'Monthly Plan Template',
+    title: 'الخطة الشهرية',
+    explanation: 'بعد الاتفاق مع العميل يجب تسليم الخطة باستخدام تمبلت سمارت ميديا المناسب حسب المنطقة، وأن تكون الخطة جاهزة بالكامل ومفصلة.',
+    steps: ['استخدم خط Poppins بحجم 12.', 'السلايد الأول: إبقاء لوجو سمارت ميديا.', 'السلايد الثاني: مناقشة الاتفاقيات في الاجتماع.', 'السلايد الثالث: بروفايل بيكتشر وكفر فوتو للعميل.', 'السلايد الرابع: رابط المنشورات Posts Link.', 'السلايد الخامس: رابط الريلز Reels Link.', 'لكل منشور: رقم المنشور والمنصات وتاريخ النشر والكابشن.'],
+    links: [{ label: 'تمبلت الخطة الشهرية — الأردن', url: 'https://docs.google.com/presentation/d/1rxid7CBUxTSEK6GAr68Yzz6CQtm9ML5J/edit#slide=id.g324e89f6498_0_0' }],
+  },
+  'Submit Monthly Reports': {
+    group: 'Social Media Workflow', demoState: 'MONTHLY_REPORT', demoTitle: 'Monthly Report',
+    title: 'التقارير الشهرية والنشر',
+    explanation: 'يجب استخدام التقرير المعد والمعتمد وإرساله للعميل بشكل شهري، وتتبع تفاصيل النشر وتوثيقها بشكل يومي.',
+    steps: ['استخدم التقرير المعتمد.', 'أرسل التقرير للعميل بشكل شهري.', 'وثّق تفاصيل النشر يومياً.', 'التزم بتقويم النشر الخاص بالعميل.'],
+    links: [{ label: 'التقرير الشهري المعتمد', url: 'https://docs.google.com/presentation/d/1W-wExspWui51jWHhkNPQB1d2geNrxWYw/edit?usp=drive_link' },
+      { label: 'مجلد النشر المعتمد', url: 'https://drive.google.com/drive/folders/1k4hQNytiEU2DCLM7NMMz2Ym4rfNw8loT?zx=622oq0w7vaux' }],
+    note: 'التقرير لا يقل أهمية عن الخطط الشهرية، وعدم إرساله أو تفويت أي يوم نشر يعرّضك للمساءلة.',
+  },
+  'Document Motion Requests': {
+    group: 'Social Media Workflow', demoState: 'MOTION_REQUEST', demoTitle: 'Motion Request Template',
+    title: 'طلبات الموشن',
+    explanation: 'يجب كتابة جميع تفاصيل الموشن بدقة من خلال التمبلت المعتمد الخاص بقسم التحريك.',
+    links: [{ label: 'تمبلت طلب الموشن', url: 'https://docs.google.com/document/d/1pLcPxXTRH8UQb1WRdiw96OoQWfDh-5Cb/edit' }],
+  },
+  'Handle Client Payment Cards': {
+    group: 'Social Media Workflow', demoState: 'PAYMENT_CARDS', demoTitle: 'Payment Card Rules',
+    title: 'بطاقات الدفع الخاصة بالعملاء',
+    explanation: 'يُمنع منعاً باتاً استخدام بطاقات شخصية أو بطاقات تابعة لشركة سمارت ميديا، كما يُمنع الاطلاع على أي بيانات خاصة ببطاقة العميل.',
+    steps: ['يتحمل العميل مسؤولية إضافة بطاقته على حسابه الخاص.', 'إذا لم تكن لديه معرفة بكيفية الإضافة يُرسل له فيديو تعريفي.', 'إذا واجه صعوبة يمكنه زيارة الشركة أو عقد اجتماع عن بعد.', 'لا تطلب أي بيانات شخصية أو بيانات بطاقة من العميل.'],
+  },
+
+  /* ---- Video / Motion department ---- */
+  'Follow Pending Motion Work': {
+    group: 'Motion Workflow', demoState: 'PENDING_MOTION', demoTitle: 'Pending Video / Motion Work',
+    title: 'جدول المهام المعلقة لفريق الفيديو برودكشن',
+    explanation: 'يحتوي هذا الجدول على المهام المعلقة لفريق الفيديو برودكشن مع تحديد المواعيد النهائية لكل مهمة وتخصيصها لأعضاء الفريق في الأيام المحددة.',
+    note: 'يُستخدم هذا الجدول لمتابعة سير العمل اليومي وضمان الالتزام بالمواعيد النهائية.',
+  },
+};
+
+const SHARED_CORE = ['Access the CRM', 'Understand Your Dashboard', 'Track Your Work Time'];
+const CRM_WORK = ['Work with Tasks', 'Work with Projects'];
+const RESOURCES = ['Find Company Resources', 'Use Company Templates', 'Access HR Services', 'Watch the ZenHR Video'];
+const SERVICE = ['Request Support', 'Work with Leads'];
+const TOOLS = ['Use the Media Library', 'Use the Calendar'];
+
+const PATHS = {
+  Design: [...SHARED_CORE, ...CRM_WORK, ...RESOURCES, ...SERVICE, ...TOOLS,
+    'Organize Your Design Files', 'Organize Social Media Files', 'Use Approved Presentations', 'Follow Pending Design Work'],
+  'Social Media': [...SHARED_CORE, ...CRM_WORK, ...RESOURCES, ...SERVICE, ...TOOLS,
+    'Organize Client Files', 'Prepare Meeting Summaries', 'Build Monthly Plans', 'Submit Monthly Reports', 'Document Motion Requests', 'Handle Client Payment Cards'],
+  'Video / Motion': ['Access the CRM', 'Understand Your Dashboard', 'Track Your Work Time',
+    'Find Company Resources', 'Access HR Services', 'Watch the ZenHR Video', 'Follow Pending Motion Work'],
+};
+
+const NAV_LABELS = {
+  'Access the CRM': 'Access the CRM',
+  'Understand Your Dashboard': 'Understand Your Dashboard',
+  'Track Your Work Time': 'Track Your Work Time',
+  'Work with Tasks': 'Work with Tasks',
+  'Work with Projects': 'Work with Projects',
+  'Find Company Resources': 'Find Company Resources',
+  'Use Company Templates': 'Use Company Templates',
+  'Access HR Services': 'Access HR Services',
+  'Watch the ZenHR Video': 'Watch the ZenHR Video',
+  'Request Support': 'Request Support',
+  'Work with Leads': 'Work with Leads',
+  'Use the Media Library': 'Use the Media Library',
+  'Use the Calendar': 'Use the Calendar',
+  'Organize Your Design Files': 'Organize Your Design Files',
+  'Organize Social Media Files': 'Organize Social Media Files',
+  'Use Approved Presentations': 'Use Approved Presentations',
+  'Follow Pending Design Work': 'Follow Pending Design Work',
+  'Organize Client Files': 'Organize Client Files',
+  'Prepare Meeting Summaries': 'Prepare Meeting Summaries',
+  'Build Monthly Plans': 'Build Monthly Plans',
+  'Submit Monthly Reports': 'Submit Monthly Reports',
+  'Document Motion Requests': 'Document Motion Requests',
+  'Handle Client Payment Cards': 'Handle Client Payment Cards',
+  'Follow Pending Motion Work': 'Follow Pending Motion Work',
+};
+
+const NESTED = {
+  'Find Company Resources': [
+    { label: 'Google Workspace', view: 'gws' },
+    { label: "KPI's", view: 'kpi' },
+    { label: 'Policies', view: 'policies' },
+  ],
+};
+
+class Component extends DCLogic {
+  state = { dept: 'Design', index: 0, demoView: '', subView: '', expanded: false };
+
+  path() { return PATHS[this.state.dept]; }
+
+  go(delta) {
+    const p = this.path();
+    this.setState(s => ({ index: Math.min(p.length - 1, Math.max(0, s.index + delta)), demoView: '', subView: '', expanded: false }));
+  }
+
+  select(key, view) {
+    const i = this.path().indexOf(key);
+    if (i < 0) return;
+    this.setState({ index: i, demoView: view || '', subView: view || '', expanded: false });
+  }
+
+  renderVals() {
+    const path = this.path();
+    const activeKey = path[Math.min(this.state.index, path.length - 1)];
+    const base = LESSONS[activeKey] || {};
+    const sub = (base.views && base.views[this.state.subView]) || {};
+    const lesson = { ...base, ...sub };
+    const num = this.state.index + 1;
+    const steps = lesson.steps || [];
+    const chips = lesson.chips || [];
+    const links = lesson.links || [];
+
+    const groups = [];
+    path.forEach((key, i) => {
+      const l = LESSONS[key];
+      const g = groups.find(x => x.group === l.group) || (groups.push({ group: l.group, items: [] }), groups[groups.length - 1]);
+      const nested = NESTED[key] || [];
+      const onLesson = key === activeKey;
+      g.items.push({
+        label: NAV_LABELS[key] || l.title, num: String(i + 1).padStart(2, '0'),
+        pad: '10px 14px', size: '13.5px',
+        onSelect: () => this.select(key),
+        active: onLesson && !nested.some(n => n.view === this.state.subView),
+        key,
+      });
+      nested.forEach(n => g.items.push({
+        label: n.label, num: '', pad: '8px 14px 8px 28px', size: '12.5px',
+        onSelect: () => this.select(key, n.view),
+        active: onLesson && this.state.subView === n.view,
+        key: key + n.view,
+      }));
+    });
+
+    const navGroups = groups.map(g => ({
+      group: g.group,
+      items: g.items.map(it => ({
+        label: it.label, num: it.num, pad: it.pad, size: it.size, onSelect: it.onSelect,
+        border: it.active ? '3px solid #FFBF00' : '3px solid transparent',
+        bg: it.active ? 'rgba(255,191,0,0.12)' : 'transparent',
+        color: it.active ? '#fff' : 'rgba(255,255,255,0.55)',
+        weight: it.active ? 600 : 400,
+        numColor: it.active ? '#FFBF00' : 'rgba(255,255,255,0.22)',
+      })),
+    }));
+
+    const departments = DEPARTMENTS.map(d => {
+      const on = d === this.state.dept;
+      return {
+        label: d, weight: on ? 600 : 400,
+        bg: on ? '#FFBF00' : 'transparent',
+        color: on ? '#000' : 'rgba(255,255,255,0.62)',
+        border: on ? '#FFBF00' : 'rgba(255,255,255,0.16)',
+        onSelect: () => this.setState({ dept: d, index: 0, demoView: '', subView: '', expanded: false }),
+      };
+    });
+
+    return {
+      departments, navGroups,
+      stepLabel: 'الدرس ' + String(num).padStart(2, '0'),
+      lessonNumber: num, total: path.length,
+      progressPct: Math.round((num / path.length) * 100) + '%',
+      title: lesson.title || activeKey,
+      explanation: lesson.explanation || '',
+      hasSteps: steps.length > 0,
+      steps: steps.map((text, i) => ({ n: i + 1, text })),
+      hasChips: chips.length > 0,
+      chipsLabel: lesson.chipsLabel || '',
+      chips,
+      hasLinks: links.length > 0,
+      links,
+      note: lesson.note || '',
+      demoTitle: lesson.demoTitle || '',
+      demoState: base.demoState || 'DASHBOARD',
+      demoView: this.state.demoView,
+      onNavigate: (label, view) => {
+        const i = path.indexOf(label);
+        if (i >= 0) this.setState({ index: i, demoView: view || '', subView: view || '', expanded: false });
+      },
+      onSubState: view => { if (view !== this.state.subView) this.setState({ subView: view }); },
+      expanded: this.state.expanded,
+      expandedWidth: 1440,
+      toggleExpand: () => this.setState(s => ({ expanded: !s.expanded })),
+      goPrev: () => this.go(-1),
+      goNext: () => this.go(1),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

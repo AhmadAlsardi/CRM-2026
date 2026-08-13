@@ -1,0 +1,10 @@
+@import 'tokens/fonts.css';
+@import 'tokens/colors.css';
+@import 'tokens/typography.css';
+@import 'tokens/spacing.css';
+@import 'tokens/radius.css';
+@import 'tokens/shadows.css';
+body{font-family:var(--font-sans);color:var(--text-primary);background:var(--bg-page)}
+a{color:var(--color-black);text-decoration:underline}
+a:hover{color:var(--color-yellow)}
+*{box-sizing:border-box}
